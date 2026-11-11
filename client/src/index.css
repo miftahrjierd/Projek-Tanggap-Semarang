@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+@import '@fontsource/bricolage-grotesque/latin-600.css';
+@import '@fontsource/atkinson-hyperlegible/latin-400.css';
+@import '@fontsource/atkinson-hyperlegible/latin-700.css';
+@import 'leaflet/dist/leaflet.css';
+
+/* Token sistem desain. Satu-satunya sumber nilai warna, font, dan radius. */
+@theme {
+  --color-bg: #f6f8f9;
+  --color-surface: #ffffff;
+  --color-line: #d9e0e4;
+  --color-line-strong: #7d8d99; /* garis input: kontras 3,4:1 */
+  --color-ink: #14212b;
+  --color-ink-2: #4a5b68;
+  --color-primary: #0f5c63;
+  --color-primary-hover: #0b484e;
+  --color-primary-tint: #e7f0f0;
+
+  /* Status: hanya untuk status, bukan dekorasi */
+  --color-aman: #2e7d4f;
+  --color-aman-text: #2e7d4f;
+  --color-aman-tint: #eaf3ed;
+  --color-waspada: #b77900;
+  --color-waspada-text: #8a5a00;
+  --color-waspada-tint: #faf3e5;
+  --color-siaga: #d9531e;
+  --color-siaga-text: #b4410f;
+  --color-siaga-tint: #fcede7;
+  --color-awas: #b3261e;
+  --color-awas-text: #b3261e;
+  --color-awas-tint: #f8e9e8;
+
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  --radius-input: 4px;
+  --radius-panel: 12px;
+
+  --shadow-float: 0 8px 24px rgb(20 33 43 / 0.12);
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  p {
+    max-width: 68ch;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-primary-tint);
+  }
+}
+
+/* Peta */
+.leaflet-container {
+  font-family: var(--font-body);
+  background: #e9eef0;
+}
+.leaflet-control-attribution {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.leaflet-control-attribution a {
+  color: var(--color-primary);
+}
+.map-marker {
+  background: none;
+  border: 0;
+}
+.map-marker__dot {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgb(20 33 43 / 0.35);
+  transition: transform 160ms ease-out;
+}
+.map-marker--selected .map-marker__dot {
+  transform: scale(1.25);
+  outline: 3px solid var(--color-ink);
+  outline-offset: 1px;
+}
+/* Satu penanda halus untuk kejadian baru: cincin memudar sekali */
+.map-marker--new::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  animation: ring-once 1.6s ease-out 2 forwards;
+  opacity: 0;
+}
+@keyframes ring-once {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
