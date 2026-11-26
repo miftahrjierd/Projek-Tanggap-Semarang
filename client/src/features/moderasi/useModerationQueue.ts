@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ApiError } from '@/lib/http'
-import type { Report, ReportStatus } from '@/lib/types'
+import type { Report, ReportSeverity, ReportStatus } from '@/lib/types'
 import { useAuth } from '@/features/auth/useAuth'
 import { decideReport, getCounts, getReports, type ReportCounts } from './moderasi.api'
 
 export type LastDecision = { report: Report; action: 'disetujui' | 'ditolak'; index: number }
 
-const ZERO: ReportCounts = { menunggu: 0, disetujui: 0, ditolak: 0 }
+const ZERO: ReportCounts = { menunggu: 0, disetujui: 0, selesai: 0, ditolak: 0 }
 
-/** State dan logika antrean moderasi: muat, pilih, setujui/tolak, urungkan, riwayat. */
+/** State dan logika antrean moderasi: muat, pilih, setujui/tolak/selesai, urungkan, riwayat. */
 export default function useModerationQueue() {
   const { logout } = useAuth()
   const navigate = useNavigate()
@@ -51,16 +51,34 @@ export default function useModerationQueue() {
 
   useEffect(load, [load])
 
+  // Real-time SSE: segarkan antrean otomatis saat ada laporan masuk atau keputusan moderator lain.
+  useEffect(() => {
+    if (typeof EventSource === 'undefined') return
+    const es = new EventSource('/api/admin/reports/stream')
+    es.addEventListener('reports-updated', () => {
+      load()
+    })
+    return () => es.close()
+  }, [load])
+
   const current = items.find((r) => r.id === currentId) ?? items[0]
 
   const shift = (from: ReportStatus, to: ReportStatus) =>
     setCounts((c) => ({ ...c, [from]: Math.max(0, c[from] - 1), [to]: c[to] + 1 }))
 
   /** Kirim keputusan ke server dulu, baru keluarkan laporan dari daftar. */
-  const decide = async (status: Exclude<ReportStatus, 'menunggu'>, reason?: string, note?: string) => {
+  const decide = async (
+    status: 'disetujui' | 'ditolak',
+    opts: { severity?: ReportSeverity; reason?: string; note?: string } = {},
+  ) => {
     if (!current) return false
     try {
-      await decideReport(current.id, { status, reason, note: note || undefined })
+      await decideReport(current.id, {
+        status,
+        severity: opts.severity,
+        reason: opts.reason,
+        note: opts.note || undefined,
+      })
     } catch (err) {
       fail(err)
       return false
@@ -89,6 +107,22 @@ export default function useModerationQueue() {
     setLast(null)
   }
 
+  /** Dari tab disetujui: tandai kejadian selesai ditangani (turun dari peta). */
+  const resolve = async () => {
+    if (!current) return
+    try {
+      await decideReport(current.id, { status: 'selesai' })
+    } catch (err) {
+      return fail(err)
+    }
+    const index = items.findIndex((r) => r.id === current.id)
+    const rest = items.filter((r) => r.id !== current.id)
+    setItems(rest)
+    setCurrentId(rest[Math.min(index, rest.length - 1)]?.id ?? '')
+    shift(tab, 'selesai')
+    setError('')
+  }
+
   /** Dari tab riwayat: kembalikan laporan terpilih ke antrean. */
   const reopen = async () => {
     if (!current) return
@@ -115,7 +149,19 @@ export default function useModerationQueue() {
   }
 
   return {
-    tab, changeTab, items, counts, loading, error, current, last,
-    select: setCurrentId, load, decide, undo, reopen,
+    tab,
+    changeTab,
+    items,
+    counts,
+    loading,
+    error,
+    current,
+    last,
+    select: setCurrentId,
+    load,
+    decide,
+    undo,
+    resolve,
+    reopen,
   }
 }

@@ -43,7 +43,7 @@ export default function SituationBoard({
           </Button>
         </div>
       ) : (
-        <ul className="mt-1">
+        <ul className="mt-1 divide-y divide-slate-200 border-y border-slate-200">
           {rows.map((e) => (
             <SituationRow key={e.id} e={e} />
           ))}

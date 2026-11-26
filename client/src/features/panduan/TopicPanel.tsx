@@ -13,7 +13,7 @@ export default function TopicPanel({
 }) {
   const guide = openGuide ? guideById(openGuide) : null
   return (
-    <aside aria-label="Topik panduan" className="flex min-h-0 flex-col border-l border-line bg-surface">
+    <aside aria-label="Topik panduan" className="flex min-h-0 flex-1 flex-col bg-surface lg:border-l lg:border-line">
       {guide ? (
         <>
           <div className="border-b border-line px-3 py-2">

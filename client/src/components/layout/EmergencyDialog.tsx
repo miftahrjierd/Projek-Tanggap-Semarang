@@ -19,66 +19,66 @@ export default function EmergencyDialog({
       title="Nomor darurat"
       description="Pilih nomor untuk menelepon langsung."
     >
-      <div className="px-6 pt-5">
-        <a
-          href={`tel:${first.number}`}
-          className="flex items-center gap-4 rounded-input bg-awas-tint px-4 py-3 hover:bg-[#f3dcda]"
-        >
-          <span className="font-display text-[40px] leading-none font-semibold text-awas-text">
-            {first.number}
-          </span>
-          <span className="flex-1">
-            <span className="block font-bold">{first.name}</span>
-            <span className="text-ink-2">{first.note}. Gratis, tanpa pulsa.</span>
-          </span>
-          <span className="inline-flex min-h-11 items-center gap-2 rounded-input bg-awas px-4 font-bold text-white">
-            <Icon name="phone" size={20} />
-            Telepon {first.number}
-          </span>
-        </a>
-      </div>
-      <ul className="px-6 py-2">
-        {rest.map((n) => (
-          <li key={n.number} className="flex items-center gap-4 border-b border-line py-2.5 last:border-b-0">
-            <span className="w-14 font-display text-2xl font-semibold">{n.number}</span>
-            <span className="flex-1">{n.name}</span>
-            <a
-              href={`tel:${n.number}`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-input border border-line-strong px-3 font-bold text-primary hover:bg-primary-tint"
-            >
-              <Icon name="phone" size={18} />
-              Telepon
-              <span className="sr-only">{n.name}</span>
-            </a>
-          </li>
-        ))}
-        <li className="flex items-center gap-4 border-t border-line py-2.5">
-          <span className="w-14 text-ink-2">
-            <Icon name="pin" size={22} />
-          </span>
-          <span className="flex-1">
-            <span className="block">BPBD setempat</span>
-            <span className="text-ink-2">
-              Nomor mengikuti provinsi dari lokasimu. Belum tersedia di mockup.
+      <div className="max-h-[75dvh] overflow-y-auto">
+        <div className="px-4 pt-4 sm:px-6 sm:pt-5">
+          <a
+            href={`tel:${first.number}`}
+            className="flex flex-wrap items-center gap-3 rounded-input bg-awas-tint px-4 py-3 hover:bg-[#f3dcda] sm:gap-4"
+          >
+            <span className="font-display text-4xl leading-none font-semibold tabular-nums text-awas-text">
+              {first.number}
             </span>
+            <span className="min-w-[160px] flex-1">
+              <span className="block font-bold">{first.name}</span>
+              <span className="text-sm text-ink-2">{first.note}</span>
+            </span>
+            <span className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-input bg-awas px-4 font-bold text-white">
+              <Icon name="phone" size={20} />
+              Telepon {first.number}
+            </span>
+          </a>
+        </div>
+        <ul className="px-4 py-2 sm:px-6">
+          {rest.map((n) => (
+            <li
+              key={n.number}
+              className="flex items-center justify-between gap-3 border-b border-line py-3 last:border-b-0"
+            >
+              <div className="min-w-0 flex-1">
+                <span className="block font-display text-xl leading-tight font-semibold tabular-nums text-ink">
+                  {n.number}
+                </span>
+                <span className="block font-bold text-ink">{n.name}</span>
+                {n.note && <span className="block text-sm text-ink-2">{n.note}</span>}
+              </div>
+              <a
+                href={`tel:${n.number}`}
+                className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-input border border-line-strong px-3 font-bold text-primary hover:bg-primary-tint"
+              >
+                <Icon name="phone" size={18} />
+                Telepon
+                <span className="sr-only">{n.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line px-4 py-3 sm:px-6">
+          <span className="flex-1 text-sm sm:text-base">
+            Sambil menunggu bantuan, ikuti langkah pertolongan pertama.
           </span>
-        </li>
-      </ul>
-      <div className="flex flex-wrap items-center gap-x-3 border-t border-line px-6 py-3">
-        <span className="flex-1">Sambil menunggu bantuan, ikuti langkah pertolongan pertama.</span>
-        <button
-          type="button"
-          onClick={onOpenGuide}
-          className="inline-flex min-h-11 items-center gap-2 font-bold text-primary underline underline-offset-4"
-        >
-          <Icon name="panduan" size={20} />
-          Buka panduan pertolongan pertama
-        </button>
+          <button
+            type="button"
+            onClick={onOpenGuide}
+            className="inline-flex min-h-11 items-center gap-2 font-bold text-primary underline underline-offset-4"
+          >
+            <Icon name="panduan" size={20} />
+            Buka panduan pertolongan pertama
+          </button>
+        </div>
+        <p className="border-t border-line bg-bg px-4 py-3 text-sm text-ink-2 sm:px-6">
+          Nomor layanan mengacu pada kanal darurat nasional dan Kota Semarang (112, BPBD, PMI, Basarnas, dan Kemenkes).
+        </p>
       </div>
-      <p className="border-t border-line bg-bg px-6 py-3 text-ink-2">
-        Semua nomor wajib dicek ulang ke situs resmi BNPB, Basarnas, dan Kemenkes
-        sebelum rilis.
-      </p>
     </Dialog>
   )
 }

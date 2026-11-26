@@ -26,7 +26,7 @@ export default function MessageList({ turns, sending, error, onSend, onRetry, on
   }, [turns, error])
 
   return (
-    <div role="log" aria-label="Percakapan" aria-live="polite" className="min-h-0 flex-1 overflow-y-auto px-8 py-6">
+    <div role="log" aria-label="Percakapan" aria-live="polite" className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6 lg:px-8 lg:py-6">
       {turns.length === 0 && <ExamplesBlock onPick={onSend} />}
 
       <ol className="flex max-w-[760px] flex-col">

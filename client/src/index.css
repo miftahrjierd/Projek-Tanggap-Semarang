@@ -20,15 +20,15 @@
   --color-aman: #2e7d4f;
   --color-aman-text: #2e7d4f;
   --color-aman-tint: #eaf3ed;
-  --color-waspada: #b77900;
+  --color-waspada: #ca8a04;
   --color-waspada-text: #8a5a00;
-  --color-waspada-tint: #faf3e5;
-  --color-siaga: #d9531e;
+  --color-waspada-tint: #fff8db;
+  --color-siaga: #ea580c;
   --color-siaga-text: #b4410f;
-  --color-siaga-tint: #fcede7;
-  --color-awas: #b3261e;
+  --color-siaga-tint: #fff1e6;
+  --color-awas: #dc2626;
   --color-awas-text: #b3261e;
-  --color-awas-tint: #f8e9e8;
+  --color-awas-tint: #fdecec;
 
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;

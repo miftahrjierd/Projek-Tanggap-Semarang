@@ -17,8 +17,8 @@ export default function useSubmitReport({ draft, photo, online, onStored }: Opti
   const [sending, setSending] = useState(false);
   const [reportId, setReportId] = useState("");
 
-  const queue = (report: NewReport) => {
-    queueReport(report);
+  const queue = async (report: NewReport) => {
+    await queueReport(report, photo);
     onStored();
     setSent("antre");
   };

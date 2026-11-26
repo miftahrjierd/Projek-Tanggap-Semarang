@@ -31,7 +31,7 @@ export default function SiteHeader() {
           <button
             type="button"
             onClick={openEmergency}
-            className="inline-flex min-h-11 items-center gap-2 rounded-input border-2 border-awas bg-surface px-3 font-bold text-awas-text hover:bg-awas-tint sm:px-4"
+            className="inline-flex min-h-11 items-center gap-2 rounded-input bg-surface px-3 font-bold text-awas-text hover:bg-awas-tint sm:px-4"
           >
             <Icon name="phone" size={20} />
             Darurat
@@ -41,16 +41,16 @@ export default function SiteHeader() {
             aria-expanded={open}
             aria-controls="menu-ponsel"
             onClick={() => setOpen((o) => !o)}
-            className="grid size-11 place-items-center rounded-input border border-line-strong text-ink md:hidden"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-input border border-line-strong px-3 text-sm font-bold text-ink md:hidden"
           >
             {open ? (
-              <Icon name="close" size={22} />
+              <Icon name="close" size={20} />
             ) : (
-              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                 <path d="M4 7h16M4 12h16M4 17h16" />
               </svg>
             )}
-            <span className="sr-only">{open ? "Tutup menu" : "Buka menu"}</span>
+            <span>{open ? "Tutup" : "Menu"}</span>
           </button>
         </div>
       </div>

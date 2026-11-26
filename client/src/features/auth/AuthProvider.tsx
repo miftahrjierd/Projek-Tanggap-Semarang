@@ -1,39 +1,40 @@
 import { createContext, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { getToken, setToken } from '@/lib/http'
 import type { Admin } from '@/lib/types'
-import { fetchMe, loginRequest } from './auth.api'
+import { fetchMe, loginRequest, logoutRequest } from './auth.api'
 
 export type AuthValue = {
   admin: Admin | null
-  /** True selama token tersimpan sedang diperiksa ke server. */
+  /** True selama sesi cookie HttpOnly sedang diperiksa ke server. */
   checking: boolean
   login: (username: string, password: string) => Promise<void>
-  logout: () => void
+  logout: () => Promise<void>
 }
 
 export const AuthContext = createContext<AuthValue | null>(null)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [admin, setAdmin] = useState<Admin | null>(null)
-  const [checking, setChecking] = useState(Boolean(getToken()))
+  const [checking, setChecking] = useState(true)
 
-  // Pulihkan sesi dari token yang tersimpan.
+  // Pulihkan sesi dari cookie HttpOnly (bila ada).
   useEffect(() => {
-    if (!getToken()) return
     fetchMe()
       .then((r) => setAdmin(r.admin))
-      .catch(() => setToken(null))
+      .catch(() => setAdmin(null))
       .finally(() => setChecking(false))
   }, [])
 
   const login = useCallback(async (username: string, password: string) => {
     const res = await loginRequest(username, password)
-    setToken(res.token)
     setAdmin(res.admin)
   }, [])
 
-  const logout = useCallback(() => {
-    setToken(null)
+  const logout = useCallback(async () => {
+    try {
+      await logoutRequest()
+    } catch {
+      // tetap bersihkan state lokal bila sesi sudah kedaluwarsa
+    }
     setAdmin(null)
   }, [])
 

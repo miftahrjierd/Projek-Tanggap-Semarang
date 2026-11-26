@@ -10,9 +10,9 @@ export const LIMITS: { icon: IconName; title: string; body: ReactNode }[] = [
     title: "Sumber data dan pembaruan",
     body: (
       <>
-        Data gempa diambil langsung dari BMKG (gempa M5+ terkini dan gempa dirasakan) dan dicek
-        ulang tiap {POLL_MINUTES} menit. Kejadian selain gempa di versi ini masih data contoh dan
-        selalu diberi label.
+        Data gempa dan peringatan dini cuaca diambil dari BMKG dan diperbarui otomatis tiap{" "}
+        {POLL_MINUTES} menit serta secara real-time saat laporan warga disetujui moderator.
+        Kejadian simulasi tambahan selalu diberi label data contoh.
       </>
     ),
   },

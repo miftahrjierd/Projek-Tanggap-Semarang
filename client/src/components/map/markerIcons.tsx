@@ -14,6 +14,17 @@ export type MapPoint = {
   isNew?: boolean
 }
 
+export type FacilityPoint = {
+  id: string
+  type: 'faskes' | 'posko'
+  name: string
+  address: string
+  phone: string
+  note: string
+  lat: number
+  lng: number
+}
+
 export function markerIcon(p: MapPoint, selected: boolean) {
   const color = p.status ? STATUS_META[p.status].hex : 'var(--color-primary)'
   const size = 34
@@ -27,6 +38,20 @@ export function markerIcon(p: MapPoint, selected: boolean) {
     }`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
+  })
+}
+
+export function facilityIcon(type: 'faskes' | 'posko') {
+  const bg = type === 'faskes' ? '#0f766e' : '#1d4ed8'
+  const glyph =
+    type === 'faskes'
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
+      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>'
+  return L.divIcon({
+    html: `<span class="map-marker__dot" style="background:${bg};border-radius:8px">${glyph}</span>`,
+    className: 'map-marker',
+    iconSize: [30, 30],
+    iconAnchor: [15, 15],
   })
 }
 

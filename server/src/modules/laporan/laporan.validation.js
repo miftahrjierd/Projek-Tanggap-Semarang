@@ -10,7 +10,8 @@ export const HAZARDS = {
   erupsi: 'Erupsi gunung api',
 }
 
-export const REPORT_STATUSES = ['menunggu', 'disetujui', 'ditolak']
+export const REPORT_STATUSES = ['menunggu', 'disetujui', 'selesai', 'ditolak']
+export const SEVERITIES = ['waspada', 'siaga', 'awas']
 
 /** Memeriksa isi form laporan. Mengembalikan data bersih, atau melempar galat 400 dengan pesan yang jelas. */
 export function validateNewReport(body = {}) {
@@ -34,11 +35,15 @@ export function validateNewReport(body = {}) {
 /** Memeriksa keputusan moderator. */
 export function validateDecision(body = {}) {
   const status = String(body.status ?? '')
+  const severity = body.severity ? String(body.severity) : undefined
   const reason = String(body.reason ?? '').trim()
   const note = String(body.note ?? '').trim().slice(0, 500)
 
-  if (!REPORT_STATUSES.includes(status)) throw badRequest('Status harus disetujui, ditolak, atau menunggu.')
+  if (!REPORT_STATUSES.includes(status))
+    throw badRequest('Status harus disetujui, selesai, ditolak, atau menunggu.')
+  if (severity && !SEVERITIES.includes(severity))
+    throw badRequest('Tingkat bahaya harus waspada, siaga, atau awas.')
   if (status === 'ditolak' && !reason) throw badRequest('Alasan penolakan wajib diisi.')
 
-  return { status, reason, note }
+  return { status, severity, reason, note }
 }

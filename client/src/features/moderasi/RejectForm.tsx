@@ -42,19 +42,21 @@ export default function RejectForm({ reason, note, onReason, onNote, onCancel, o
           ))}
         </div>
       </fieldset>
-      <div className="flex items-end gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <Input
           label="Catatan untuk pelapor (opsional)"
           value={note}
           onChange={(e) => onNote(e.target.value)}
           className="flex-1"
         />
-        <Button variant="secondary" onClick={onCancel}>
-          Batal
-        </Button>
-        <Button type="submit" disabled={!reason}>
-          Tolak laporan
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="secondary" onClick={onCancel}>
+            Batal
+          </Button>
+          <Button type="submit" disabled={!reason}>
+            Tolak laporan
+          </Button>
+        </div>
       </div>
     </form>
   )

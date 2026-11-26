@@ -1,16 +1,17 @@
 import { useMemo } from 'react'
-import { MapContainer, Marker, TileLayer } from 'react-leaflet'
+import { MapContainer, Marker, Popup, TileLayer } from 'react-leaflet'
 import { SEMARANG_CENTER, inSemarang } from '@shared/semarang.js'
 import { SEMARANG } from './bounds'
-import { markerIcon, pinIcon, type MapPoint } from './markerIcons'
+import { facilityIcon, markerIcon, pinIcon, type FacilityPoint, type MapPoint } from './markerIcons'
 import SemarangLock from './SemarangLock'
 import Focus from './Focus'
 import ClickCatcher from './ClickCatcher'
 
-export type { MapPoint }
+export type { FacilityPoint, MapPoint }
 
 export default function MapView({
   points = [],
+  facilities = [],
   selectedId,
   onSelect,
   center,
@@ -23,6 +24,7 @@ export default function MapView({
   extraAttribution,
 }: {
   points?: MapPoint[]
+  facilities?: FacilityPoint[]
   selectedId?: string | null
   onSelect?: (id: string) => void
   /** Kosongkan untuk menampilkan seluruh Kota Semarang. */
@@ -66,6 +68,33 @@ export default function MapView({
           maxZoom={19}
           bounds={bounds}
         />
+        {facilities.map((f) => (
+          <Marker
+            key={f.id}
+            position={[f.lat, f.lng]}
+            icon={facilityIcon(f.type)}
+            title={f.name}
+            alt={f.name}
+            zIndexOffset={-100}
+          >
+            <Popup>
+              <div className="min-w-[200px] text-sm">
+                <p className="text-xs font-bold uppercase tracking-wider text-primary">
+                  {f.type === 'faskes' ? 'Fasilitas Kesehatan' : 'Posko / Titik Kumpul'}
+                </p>
+                <p className="mt-0.5 font-bold text-ink">{f.name}</p>
+                <p className="mt-1 text-ink-2">{f.address}</p>
+                <p className="mt-1 text-xs text-ink-2">{f.note}</p>
+                <a
+                  href={`tel:${f.phone.replace(/[^\d+]/g, '')}`}
+                  className="mt-2 inline-block font-bold text-primary underline"
+                >
+                  Telepon: {f.phone}
+                </a>
+              </div>
+            </Popup>
+          </Marker>
+        ))}
         {points.map((p) => (
           <Marker
             key={p.id}

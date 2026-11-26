@@ -63,7 +63,7 @@ export default function EventList({ feed, visible, selectedId, hazard, status, o
           </div>
         )}
         {visible.length > 0 && (
-          <ul>
+          <ul className="divide-y divide-slate-200 border-y border-slate-200 bg-surface">
             {visible.map((e) => (
               <EventListItem key={e.id} event={e} selected={e.id === selectedId} onSelect={() => onSelect(e.id)} />
             ))}

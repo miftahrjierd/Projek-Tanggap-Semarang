@@ -1,17 +1,18 @@
 import { approvedAsEvents } from '../laporan/laporan.service.js'
 import { getQuakes } from './bmkg.client.js'
+import { getWeatherAlerts } from './bmkg.weather.js'
 import { sampleEvents } from './kejadian.samples.js'
 
 /**
- * Semua kejadian untuk peta Pantau: gempa BMKG dekat Semarang + laporan warga yang disetujui + data contoh.
- * Bila BMKG gagal dan belum pernah berhasil, daftar gempa kosong dan `quakeUnavailable` bernilai true.
+ * Semua kejadian untuk peta Pantau:
+ * gempa BMKG dekat Semarang + peringatan dini cuaca BMKG + laporan warga disetujui + data contoh.
  */
 export async function listEvents() {
-  const bmkg = await getQuakes()
+  const [bmkg, weather] = await Promise.all([getQuakes(), getWeatherAlerts()])
   return {
     fetchedAt: bmkg.fetchedAt,
     stale: bmkg.quakes !== null && bmkg.stale,
     quakeUnavailable: bmkg.quakes === null,
-    events: [...(bmkg.quakes ?? []), ...approvedAsEvents(), ...sampleEvents()],
+    events: [...(bmkg.quakes ?? []), ...weather, ...approvedAsEvents(), ...sampleEvents()],
   }
 }

@@ -17,8 +17,8 @@ export default function ModerasiPage() {
   const { current } = q
 
   return (
-    <div className="grid min-h-0 flex-1 grid-cols-[400px_minmax(0,1fr)]">
-      <nav aria-label="Antrean laporan" className="flex min-h-0 flex-col border-r border-line bg-surface">
+    <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] xl:grid-cols-[400px_minmax(0,1fr)]">
+      <nav aria-label="Antrean laporan" className="flex max-h-[42dvh] min-h-0 flex-col border-b border-line bg-surface lg:max-h-none lg:border-r lg:border-b-0">
         <div className="border-b border-line px-5 py-4">
           <h1 className="text-2xl">
             {meta.title}{' '}
@@ -54,11 +54,16 @@ export default function ModerasiPage() {
           {q.tab === 'menunggu' ? (
             <ReportActions
               key={current.id}
-              onApprove={() => q.decide('disetujui')}
-              onReject={(reason, note) => q.decide('ditolak', reason, note)}
+              initialSeverity={current.severity}
+              onApprove={(severity) => q.decide('disetujui', { severity })}
+              onReject={(reason, note) => q.decide('ditolak', { reason, note })}
             />
           ) : (
-            <ReopenBar onReopen={q.reopen} />
+            <ReopenBar
+              showResolve={q.tab === 'disetujui'}
+              onResolve={q.resolve}
+              onReopen={q.reopen}
+            />
           )}
         </main>
       ) : (

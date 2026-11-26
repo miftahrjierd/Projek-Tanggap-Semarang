@@ -8,6 +8,7 @@ import StepJenis from "./StepJenis";
 import StepLokasi from "./StepLokasi";
 import StepDetail from "./StepDetail";
 import SummaryPanel from "./SummaryPanel";
+import ReportTracker from "./ReportTracker";
 import SuccessView from "./SuccessView";
 import useOnline from "./useOnline";
 import useReportDraft from "./useReportDraft";
@@ -81,7 +82,7 @@ export default function LaporPage() {
       title="Kirim laporan kejadian"
       intro="Laporan dicek moderator sebelum tampil di peta. Butuh pertolongan sekarang? Hubungi 112."
     >
-      <div className="grid grid-cols-[minmax(0,1fr)_320px] gap-12">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
         <form onSubmit={submit} noValidate>
           <Stepper step={step} headingRef={headingRef} />
 
@@ -123,7 +124,10 @@ export default function LaporPage() {
           </div>
         </form>
 
-        <SummaryPanel draft={draft} savedAt={savedAt} online={online} onEdit={setStep} />
+        <div className="flex flex-col gap-6">
+          <SummaryPanel draft={draft} savedAt={savedAt} online={online} onEdit={setStep} />
+          <ReportTracker />
+        </div>
       </div>
     </LaporShell>
   );

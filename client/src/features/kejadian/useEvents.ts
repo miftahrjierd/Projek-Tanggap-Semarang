@@ -51,6 +51,18 @@ export function useEvents(): Feed {
       fresh.events = fresh.events.map((e) => ({ ...e, isNew: !!before && !before.has(e.id) }))
       seen.current = new Set(fresh.events.map((e) => e.id))
 
+      // Kirim notifikasi browser bila ada kejadian baru berstatus Awas dan izin sudah diberikan.
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        for (const ev of fresh.events) {
+          if (ev.isNew && ev.status === 'awas') {
+            new Notification(`Peringatan AWAS: ${ev.title}`, {
+              body: `${ev.place} · ${ev.source}`,
+              icon: '/favicon.svg',
+            })
+          }
+        }
+      }
+
       localStorage.setItem(CACHE_KEY, JSON.stringify(fresh))
       setData(fresh)
       if (fresh.stale) setState('cadangan')
@@ -72,10 +84,21 @@ export function useEvents(): Feed {
     const poll = setInterval(load, POLL_MINUTES * 60_000)
     const tick = setInterval(() => setNow(Date.now()), 60_000) // perbarui "x menit lalu"
     window.addEventListener('online', load)
+
+    // Real-time SSE: muat ulang otomatis saat ada laporan baru disetujui / ditandai selesai.
+    let es: EventSource | null = null
+    if (typeof EventSource !== 'undefined') {
+      es = new EventSource('/api/events/stream')
+      es.addEventListener('events-updated', () => {
+        void load()
+      })
+    }
+
     return () => {
       clearInterval(poll)
       clearInterval(tick)
       window.removeEventListener('online', load)
+      es?.close()
     }
   }, [load])
 

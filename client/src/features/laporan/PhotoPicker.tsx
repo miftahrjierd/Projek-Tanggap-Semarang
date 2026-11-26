@@ -67,10 +67,10 @@ export default function PhotoPicker({ photo, onChange, online }: Props) {
           {problem}
         </p>
       )}
-      <p className={online ? "text-ink-2" : "text-waspada-text"}>
+      <p className="text-ink-2">
         {online
           ? "Foto ikut terkirim bersama laporan (JPG, PNG, atau WebP, maks. 5 MB)."
-          : "Kamu sedang offline: laporan disimpan tanpa foto. Foto tidak ikut terkirim."}
+          : "Kamu sedang offline: foto ikut tersimpan di perangkat (IndexedDB) dan dikirim saat koneksi kembali."}
       </p>
     </div>
   );

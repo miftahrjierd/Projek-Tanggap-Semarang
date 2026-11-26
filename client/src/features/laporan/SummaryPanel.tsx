@@ -14,15 +14,17 @@ function SummaryRow({
 }) {
   return (
     <div className="flex items-start gap-3 border-b border-line px-5 py-3 last:border-b-0">
-      <div className="flex-1">
+      <div className="min-w-0 flex-1">
         <dt className="text-ink-2">{label}</dt>
-        <dd className={value ? "" : "text-ink-2"}>{value ?? "Belum diisi"}</dd>
+        <dd className={`break-words [overflow-wrap:anywhere] ${value ? "" : "text-ink-2"}`}>
+          {value ?? "Belum diisi"}
+        </dd>
       </div>
       {value && (
         <button
           type="button"
           onClick={onEdit}
-          className="min-h-11 rounded-input px-2 font-bold text-primary hover:underline"
+          className="min-h-11 shrink-0 rounded-input px-2 font-bold text-primary hover:underline"
         >
           Ubah<span className="sr-only"> {label.toLowerCase()}</span>
         </button>

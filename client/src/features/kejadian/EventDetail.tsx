@@ -6,7 +6,7 @@ import { hazardOf } from '@/lib/constants'
 import { formatAgo } from '@/lib/format'
 import type { DisasterEvent } from '@/lib/types'
 
-const row = 'grid grid-cols-[150px_1fr] gap-3 border-b border-line py-2.5'
+const row = 'grid grid-cols-[110px_minmax(0,1fr)] gap-3 border-b border-line py-2.5 sm:grid-cols-[150px_minmax(0,1fr)]'
 
 export default function EventDetail({
   event: e,

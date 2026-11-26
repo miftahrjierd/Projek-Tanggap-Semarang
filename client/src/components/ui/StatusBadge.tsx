@@ -17,21 +17,21 @@ export const STATUS_META: Record<
     text: 'text-waspada-text',
     tint: 'bg-waspada-tint',
     fill: 'bg-waspada',
-    hex: '#B77900',
+    hex: '#CA8A04',
   },
   siaga: {
     label: 'Siaga',
     text: 'text-siaga-text',
     tint: 'bg-siaga-tint',
     fill: 'bg-siaga',
-    hex: '#D9531E',
+    hex: '#EA580C',
   },
   awas: {
     label: 'Awas',
     text: 'text-awas-text',
     tint: 'bg-awas-tint',
     fill: 'bg-awas',
-    hex: '#B3261E',
+    hex: '#DC2626',
   },
 }
 

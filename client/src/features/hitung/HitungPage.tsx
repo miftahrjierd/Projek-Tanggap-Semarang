@@ -7,14 +7,14 @@ export default function HitungPage() {
 
   return (
     <main className="min-h-0 flex-1 overflow-y-auto">
-      <div className="mx-auto max-w-[1160px] px-8 pt-10 pb-16">
-        <h1 className="text-[32px]">Hitung perkiraan kerugian</h1>
-        <p className="mt-2 text-lg text-ink-2">
+      <div className="mx-auto max-w-[1160px] px-4 pt-6 pb-12 sm:px-6 lg:px-8 lg:pt-10 lg:pb-16">
+        <h1 className="text-2xl sm:text-[32px]">Hitung perkiraan kerugian</h1>
+        <p className="mt-2 text-base text-ink-2 sm:text-lg">
           Isi data rumahmu di Kota Semarang. Hasil berubah langsung. Gunakan untuk gambaran awal,
           misalnya saat mendata kebutuhan perbaikan.
         </p>
-        <div className="mt-8">
-          <div className="grid grid-cols-[minmax(0,1fr)_420px] items-start gap-12">
+        <div className="mt-6 sm:mt-8">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-12">
             <LossForm
               hazard={c.hazard}
               building={c.building}

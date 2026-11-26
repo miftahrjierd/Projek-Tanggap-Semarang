@@ -12,10 +12,10 @@ export default function LaporShell({
 }) {
   return (
     <main className="min-h-0 flex-1 overflow-y-auto">
-      <div className="mx-auto max-w-[1160px] px-8 pt-10 pb-16">
-        <h1 className="text-[32px]">{title}</h1>
-        {intro && <p className="mt-2 text-lg text-ink-2">{intro}</p>}
-        <div className="mt-8">{children}</div>
+      <div className="mx-auto max-w-[1160px] px-4 pt-6 pb-12 sm:px-6 lg:px-8 lg:pt-10 lg:pb-16">
+        <h1 className="text-2xl sm:text-[32px]">{title}</h1>
+        {intro && <p className="mt-2 text-base text-ink-2 sm:text-lg">{intro}</p>}
+        <div className="mt-6 sm:mt-8">{children}</div>
       </div>
     </main>
   );

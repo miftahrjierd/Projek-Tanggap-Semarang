@@ -21,7 +21,7 @@ export default function ChatInput({ sending, onSend, onStop }: Props) {
 
   return (
     <form
-      className="flex items-end gap-3 border-t border-line bg-surface px-8 py-4"
+      className="flex flex-col gap-3 border-t border-line bg-surface px-4 py-3 sm:flex-row sm:items-end sm:px-6 lg:px-8 lg:py-4"
       onSubmit={(e) => {
         e.preventDefault()
         submit()

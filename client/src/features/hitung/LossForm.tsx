@@ -21,7 +21,7 @@ type Props = {
 export default function LossForm(p: Props) {
   return (
     <form className="flex flex-col gap-6" onSubmit={(e) => e.preventDefault()}>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Select
           label="Jenis bencana"
           value={p.hazard}

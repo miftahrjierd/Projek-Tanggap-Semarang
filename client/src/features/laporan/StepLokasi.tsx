@@ -18,7 +18,7 @@ export default function StepLokasi({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <Button variant="secondary" icon="locate" onClick={locate} disabled={geo === "mencari"}>
           {geo === "mencari" ? "Mencari lokasimu…" : "Gunakan lokasi saya"}
         </Button>
@@ -37,7 +37,7 @@ export default function StepLokasi({
         </Notice>
       )}
       <MapView
-        className="h-[380px] overflow-hidden rounded-panel border border-line"
+        className="h-[280px] overflow-hidden rounded-panel border border-line sm:h-[380px]"
         label="Peta untuk menandai lokasi kejadian. Klik untuk memasang penanda."
         focusZoom={14}
         pin={draft.pin}

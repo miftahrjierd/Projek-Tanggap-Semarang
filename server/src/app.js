@@ -3,20 +3,44 @@ import fs from 'node:fs'
 import path from 'node:path'
 import express from 'express'
 import { env } from './config/env.js'
+import { readAuthAdmin } from './middleware/auth.js'
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js'
 import asistenRoutes from './modules/asisten/asisten.routes.js'
 import authRoutes from './modules/auth/auth.routes.js'
 import kejadianRoutes from './modules/kejadian/kejadian.routes.js'
 import laporanAdminRoutes from './modules/laporan/laporan.admin.routes.js'
+import { findReportByPhotoPath } from './modules/laporan/laporan.repository.js'
 import laporanRoutes from './modules/laporan/laporan.routes.js'
+
+const SAFE_UPLOAD_NAME = /^[a-f0-9-]+\.(jpg|png|webp)$/i
 
 export function createApp() {
   const app = express()
+  app.disable('x-powered-by')
   app.set('trust proxy', 1)
+  app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff')
+    res.setHeader('X-Frame-Options', 'DENY')
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=()')
+    next()
+  })
   app.use(express.json({ limit: '100kb' }))
 
-  // Foto laporan
-  app.use('/uploads', express.static(env.uploadDir, { maxAge: '7d', index: false }))
+  // Foto laporan: publik hanya boleh melihat foto dari laporan berstatus "disetujui".
+  // Foto laporan menunggu/ditolak/selesai hanya bisa dibuka oleh moderator yang login.
+  app.get('/uploads/:file', (req, res) => {
+    const file = req.params.file
+    if (!SAFE_UPLOAD_NAME.test(file)) return res.status(404).end()
+    const report = findReportByPhotoPath(file)
+    if (!report) return res.status(404).end()
+    if (report.status !== 'disetujui' && !readAuthAdmin(req)) return res.status(403).end()
+
+    const fullPath = path.join(env.uploadDir, file)
+    if (!fs.existsSync(fullPath)) return res.status(404).end()
+    res.setHeader('Cache-Control', report.status === 'disetujui' ? 'public, max-age=604800' : 'private, no-store')
+    return res.sendFile(fullPath)
+  })
 
   // API publik (warga)
   app.use('/api/events', kejadianRoutes)

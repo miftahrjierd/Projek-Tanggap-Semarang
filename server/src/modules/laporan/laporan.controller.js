@@ -1,5 +1,5 @@
 import { removeUpload } from '../../middleware/upload.js'
-import { countsForAdmin, createReport, decide, listForAdmin } from './laporan.service.js'
+import { countsForAdmin, createReport, decide, getPublicReportStatus, listForAdmin } from './laporan.service.js'
 
 /** POST /api/reports (publik, form-data dengan foto opsional). */
 export function postReport(req, res) {
@@ -10,6 +10,11 @@ export function postReport(req, res) {
     removeUpload(photoFile) // data tidak valid: jangan simpan fotonya
     throw err
   }
+}
+
+/** GET /api/reports/:id (publik, untuk warga melacak status laporan). */
+export const getPublicStatus = (req, res) => {
+  res.json(getPublicReportStatus(req.params.id))
 }
 
 /** GET /api/admin/reports?status=menunggu */

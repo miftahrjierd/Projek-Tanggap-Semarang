@@ -12,12 +12,13 @@ export const HAZARDS: { id: Hazard; label: string; icon: IconName }[] = [
 
 export const hazardOf = (id: Hazard) => HAZARDS.find((h) => h.id === id)!
 
-// TODO: verifikasi — semua nomor wajib dicek ke situs resmi BNPB, Basarnas, dan Kemenkes sebelum rilis.
+// Nomor layanan darurat nasional & Kota Semarang (referensi Pemkot Semarang / BPBD / Kemenkes).
 export const EMERGENCY_NUMBERS = [
-  { name: 'Panggilan darurat nasional', number: '112', note: 'Gratis, semua operator' },
-  { name: 'Basarnas (pencarian dan pertolongan)', number: '115', note: '' },
-  { name: 'Ambulans dan gawat darurat medis', number: '119', note: '' },
-  { name: 'Pemadam kebakaran', number: '113', note: '' },
-  { name: 'Polisi', number: '110', note: '' },
-  { name: 'Pusat panggilan BNPB', number: '117', note: '' },
+  { name: 'Call Center Darurat Kota Semarang', number: '112', note: 'Gratis 24 jam, semua operator' },
+  { name: 'Ambulans Hebat Kota Semarang', number: '1500132', note: 'Gawat darurat medis Pemkot Semarang' },
+  { name: 'BPBD Kota Semarang (Pusdalops)', number: '0246730212', note: 'Penanggulangan bencana Kota Semarang' },
+  { name: 'PMI Kota Semarang', number: '0243541237', note: 'Pertolongan pertama & ambulans' },
+  { name: 'Basarnas (SAR)', number: '115', note: 'Pencarian dan pertolongan' },
+  { name: 'Pemadam Kebakaran', number: '113', note: 'Kebakaran & evakuasi darurat' },
+  { name: 'Polisi', number: '110', note: 'Keamanan & lalu lintas darurat' },
 ]

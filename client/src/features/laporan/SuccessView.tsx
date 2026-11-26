@@ -27,12 +27,12 @@ export default function SuccessView({ sent, reportId, hadPhoto, headingRef, onMa
       </h2>
       <p className="mt-2 text-lg">
         {sentOk
-          ? `Nomor laporan ${reportId}. Laporan tampil di peta setelah disetujui moderator.`
+          ? `Nomor laporan ${reportId}. Simpan nomor ini untuk melacak statusnya di halaman Lapor. Laporan tampil di peta setelah disetujui moderator.`
           : "Kamu sedang offline. Laporan dikirim otomatis saat koneksi kembali. Jangan hapus data browser sampai laporan terkirim."}
       </p>
       {!sentOk && hadPhoto && (
-        <p className="mt-3 text-waspada-text">
-          Foto tidak ikut tersimpan di antrean offline, jadi laporan dikirim tanpa foto.
+        <p className="mt-3 text-ink-2">
+          Foto ikut tersimpan di perangkat dan akan otomatis terkirim bersama laporan saat online.
         </p>
       )}
       <p className="mt-3 text-ink-2">Butuh pertolongan sekarang? Jangan tunggu moderasi, hubungi 112.</p>

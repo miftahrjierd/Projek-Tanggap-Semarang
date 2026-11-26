@@ -4,11 +4,21 @@ import type { Report } from '@/lib/types'
 export default function ReportPhoto({ report }: { report: Report }) {
   if (report.photoUrl) {
     return (
-      <img
-        src={report.photoUrl}
-        alt={`Foto laporan ${report.id} dari pelapor`}
-        className="aspect-[4/3] w-full rounded-panel border border-line bg-bg object-cover"
-      />
+      <a
+        href={report.photoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group block overflow-hidden rounded-panel border border-line bg-bg"
+      >
+        <img
+          src={report.photoUrl}
+          alt={`Foto laporan ${report.id} dari pelapor`}
+          className="aspect-[4/3] w-full object-cover transition-transform duration-150 group-hover:scale-[1.02]"
+        />
+        <span className="block border-t border-line bg-surface px-3 py-2 text-xs font-bold text-primary group-hover:underline">
+          Buka foto ukuran penuh
+        </span>
+      </a>
     )
   }
   if (report.hasPhoto) {

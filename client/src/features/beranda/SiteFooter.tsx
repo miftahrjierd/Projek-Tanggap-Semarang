@@ -61,6 +61,18 @@ export default function SiteFooter() {
               </a>
             </li>
           </ul>
+          <div className="mt-4 flex flex-wrap items-center gap-4">
+            <img
+              src="/logos/kotasemarang.png"
+              alt="Logo Kota Semarang"
+              className="h-11 w-auto object-contain"
+            />
+            <img
+              src="/logos/bpbd_semarang.png"
+              alt="Logo BPBD Kota Semarang"
+              className="size-11 object-contain"
+            />
+          </div>
         </div>
       </div>
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-4 border-t border-line px-4 py-4 text-ink-2 sm:px-6 lg:px-8">

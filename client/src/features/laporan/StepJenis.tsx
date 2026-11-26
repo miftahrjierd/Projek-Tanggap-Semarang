@@ -12,7 +12,7 @@ export default function StepJenis({
   return (
     <fieldset>
       <legend className="sr-only">Pilih jenis kejadian</legend>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {HAZARDS.map((h) => {
           const checked = value === h.id;
           return (
