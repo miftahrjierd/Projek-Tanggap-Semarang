@@ -57,7 +57,7 @@ export function useEvents(): Feed {
           if (ev.isNew && ev.status === 'awas') {
             new Notification(`Peringatan AWAS: ${ev.title}`, {
               body: `${ev.place} · ${ev.source}`,
-              icon: '/favicon.svg',
+              icon: '/logos/tanggap.png',
             })
           }
         }

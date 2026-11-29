@@ -1,9 +1,9 @@
 // Service Worker ringan untuk PWA Tanggap Semarang.
 // - Navigasi halaman: network-first, fallback ke index.html tersimpan saat offline.
-// - Aset statis (/assets/, /logos/, /favicon.svg): stale-while-revalidate.
+// - Aset statis (/assets/, /logos/): stale-while-revalidate.
 // - Endpoint /api/ dan /uploads/: selalu lewat jaringan (tidak di-cache oleh SW).
-const CACHE_NAME = 'tanggap-semarang-v1'
-const PRECACHE = ['/', '/index.html', '/favicon.svg', '/manifest.webmanifest']
+const CACHE_NAME = 'tanggap-semarang-v2'
+const PRECACHE = ['/', '/index.html', '/logos/tanggap.png', '/manifest.webmanifest']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

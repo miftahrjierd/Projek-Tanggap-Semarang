@@ -9,10 +9,10 @@
   "lang": "id",
   "icons": [
     {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "/logos/tanggap.png",
+      "sizes": "921x1020",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

@@ -15,10 +15,10 @@ export function Logo({ to = '/', subtitle = ', pusat informasi dan respons benca
   return (
     <Link to={to} className="flex min-h-11 items-center gap-2.5 rounded-input">
       <img
-        src="/favicon.svg"
+        src="/logos/tanggap.png"
         alt=""
         aria-hidden="true"
-        className="size-8 shrink-0"
+        className="size-8 shrink-0 object-contain"
       />
       <span className="font-display text-xl font-semibold tracking-tight">Tanggap</span>
       <span className="sr-only">{subtitle}</span>
