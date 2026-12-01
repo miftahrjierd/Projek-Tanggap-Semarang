@@ -19,6 +19,7 @@ ENV NODE_ENV=production
 ENV PORT=4000
 
 COPY package.json package-lock.json ./
+COPY client/package.json ./client/
 COPY server/package.json ./server/
 COPY shared/package.json ./shared/
 RUN npm ci --omit=dev -w server
@@ -27,8 +28,8 @@ COPY server ./server
 COPY shared ./shared
 COPY --from=builder /app/client/dist ./client/dist
 
-# Volume persisten untuk database SQLite dan foto unggahan warga.
-VOLUME ["/app/server/data", "/app/server/uploads"]
+# Pastikan direktori data SQLite & unggahan selalu ada dan dapat ditulis.
+RUN mkdir -p /app/server/data /app/server/uploads && chmod -R 777 /app/server/data /app/server/uploads
 
 EXPOSE 4000
 CMD ["npm", "start"]
