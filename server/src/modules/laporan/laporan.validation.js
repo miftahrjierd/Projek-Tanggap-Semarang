@@ -27,7 +27,9 @@ export function validateNewReport(body = {}) {
     throw badRequest('Lokasi harus berada di wilayah Kota Semarang.')
   if (description.length < 10) throw badRequest('Deskripsi minimal 10 karakter.')
   if (description.length > 1000) throw badRequest('Deskripsi maksimal 1.000 karakter.')
-  if (phone && phone.replace(/\D/g, '').length < 9) throw badRequest('Nomor HP tidak valid.')
+  if (phone && (phone.length > 24 || phone.replace(/\D/g, '').length < 9)) {
+    throw badRequest('Nomor HP tidak valid (9–24 karakter).')
+  }
 
   return { hazard, lat, lng, place, description, phone }
 }
