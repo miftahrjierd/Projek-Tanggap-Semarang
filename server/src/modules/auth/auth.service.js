@@ -2,7 +2,7 @@ import crypto from 'node:crypto'
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import { env } from '../../config/env.js'
-import { badRequest, notFound, unauthorized } from '../../utils/httpError.js'
+import { badRequest, HttpError, notFound, unauthorized } from '../../utils/httpError.js'
 import {
   countAdmins,
   createAdmin,
@@ -18,15 +18,48 @@ import {
 } from './auth.repository.js'
 
 const TOKEN_LIFETIME_SECONDS = 8 * 3600
+const MAX_FAILED_ATTEMPTS = 5
+const LOCKOUT_MS = 15 * 60_000
+
+// Pengunci sementara per username (lintas IP/VPN) untuk mencegah brute-force nebak password.
+const failedLogins = new Map() // normalizedUsername -> { count, lockedUntil }
 
 // Hash tiruan: supaya waktu respons sama baik username ada maupun tidak.
 const DUMMY_HASH = bcrypt.hashSync('tidak-dipakai', 10)
 
 export function login(username, password) {
-  const admin = findAdminByUsername(String(username ?? '').trim())
-  const ok = bcrypt.compareSync(String(password ?? ''), admin?.password_hash ?? DUMMY_HASH)
-  if (!admin || !ok) throw unauthorized('Nama pengguna atau kata sandi salah.')
+  const cleanUser = String(username ?? '').trim()
+  const lockKey = cleanUser.toLowerCase()
+  const now = Date.now()
+  const state = failedLogins.get(lockKey)
 
+  if (state && state.lockedUntil > now) {
+    const minutesLeft = Math.max(1, Math.ceil((state.lockedUntil - now) / 60_000))
+    throw new HttpError(429, `Terlalu banyak percobaan gagal. Coba lagi dalam ${minutesLeft} menit.`)
+  }
+
+  const admin = findAdminByUsername(cleanUser)
+  const ok = bcrypt.compareSync(String(password ?? ''), admin?.password_hash ?? DUMMY_HASH)
+  if (!admin || !ok) {
+    const nextCount = state && state.lockedUntil > 0 && state.lockedUntil <= now ? 1 : (state?.count ?? 0) + 1
+    const lockedUntil = nextCount >= MAX_FAILED_ATTEMPTS ? now + LOCKOUT_MS : 0
+    failedLogins.set(lockKey, { count: nextCount, lockedUntil })
+    if (failedLogins.size > 5000) {
+      for (const [k, v] of failedLogins) if (v.lockedUntil && v.lockedUntil <= now) failedLogins.delete(k)
+    }
+    insertAuditLog({
+      adminId: null,
+      action: 'login_gagal',
+      targetId: cleanUser.slice(0, 64) || '(kosong)',
+      detail: lockedUntil ? `Gagal ${nextCount}x — akun dikunci 15 menit` : `Percobaan gagal ke-${nextCount}`,
+    })
+    if (lockedUntil) {
+      throw new HttpError(429, 'Terlalu banyak percobaan gagal. Akun dikunci sementara selama 15 menit.')
+    }
+    throw unauthorized('Nama pengguna atau kata sandi salah.')
+  }
+
+  failedLogins.delete(lockKey)
   const jti = crypto.randomUUID()
   const token = jwt.sign({ sub: admin.id, jti }, env.jwtSecret, { expiresIn: TOKEN_LIFETIME_SECONDS })
   return { token, maxAge: TOKEN_LIFETIME_SECONDS, admin: { id: admin.id, username: admin.username, name: admin.name } }

@@ -20,6 +20,9 @@ export const env = {
   },
 }
 
-if (!env.isProduction && env.jwtSecret.startsWith('dev-only')) {
-  console.warn('[env] JWT_SECRET belum diisi, memakai nilai bawaan (aman hanya untuk development).')
+if (env.jwtSecret.startsWith('dev-only')) {
+  console.warn('[env] PERINGATAN: JWT_SECRET masih memakai nilai bawaan. Wajib diganti di produksi!')
+}
+if (env.isProduction && (env.adminPassword.length < 12 || env.adminPassword.startsWith('ganti-password'))) {
+  console.warn('[env] PERINGATAN: ADMIN_PASSWORD terlalu pendek atau masih bawaan. Gunakan minimal 12 karakter acak!')
 }

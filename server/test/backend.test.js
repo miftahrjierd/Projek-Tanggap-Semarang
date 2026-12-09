@@ -162,3 +162,16 @@ test('laporan: kirim, lacak publik, moderasi, selesai, statistik, ekspor CSV ama
   assert.ok(logs.some((l) => l.action === 'laporan_selesai' && l.targetId === created.id))
   assert.ok(logs.some((l) => l.action === 'tambah_moderator' && l.targetId === 'petugas_2'))
 })
+
+test('auth security: 5x gagal login mengunci akun sementara (429) dan tercatat di audit log', () => {
+  for (let i = 0; i < 4; i++) {
+    assert.throws(() => login('admin_test', 'salah-terus'), { status: 401 })
+  }
+  // Percobaan ke-5 langsung mengunci akun (429)
+  assert.throws(() => login('admin_test', 'salah-terus'), { status: 429 })
+  // Bahkan dengan password yang benar, akun tetap terkunci sementara
+  assert.throws(() => login('admin_test', 'sandibaru123'), { status: 429 })
+
+  const logs = listAuditLogs(10)
+  assert.ok(logs.some((l) => l.action === 'login_gagal' && l.targetId === 'admin_test'))
+})

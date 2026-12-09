@@ -23,6 +23,11 @@ export function createApp() {
     res.setHeader('X-Frame-Options', 'DENY')
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
     res.setHeader('Permissions-Policy', 'camera=(), microphone=()')
+    res.setHeader('X-DNS-Prefetch-Control', 'off')
+    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin')
+    if (env.isProduction) {
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains')
+    }
     next()
   })
   app.use(express.json({ limit: '100kb' }))
